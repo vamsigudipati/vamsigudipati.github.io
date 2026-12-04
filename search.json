@@ -1,0 +1,156 @@
+[
+  {
+    "objectID": "posts/2026-12-02-who-signs-off-a-surrogate/index.html",
+    "href": "posts/2026-12-02-who-signs-off-a-surrogate/index.html",
+    "title": "Who signs off a surrogate?",
+    "section": "",
+    "text": "A question in a design review\n  A good test score is not a signature\n  What we already do for solver runs\n  1. Limits written first\n  2. A test nobody has seen\n  3. A model that says how sure it is, and a check that it is honest\n  4. A refusal\n  5. A trail\n  What this does not solve\n  Where I am going with this"
+  },
+  {
+    "objectID": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#a-question-in-a-design-review",
+    "href": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#a-question-in-a-design-review",
+    "title": "Who signs off a surrogate?",
+    "section": "A question in a design review",
+    "text": "A question in a design review\nPicture a design review. An engineer has swept a few thousand design variants through a surrogate model over lunch. Each answer took milliseconds; the solver that produced the training data needs hours per case. The best variant is on the screen, and the room has to decide whether to commit to it.\nNobody asks whether the network trained well. The question is simpler and harder: who puts their name under this answer?"
+  },
+  {
+    "objectID": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#a-good-test-score-is-not-a-signature",
+    "href": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#a-good-test-score-is-not-a-signature",
+    "title": "Who signs off a surrogate?",
+    "section": "A good test score is not a signature",
+    "text": "A good test score is not a signature\nThe usual evidence for a surrogate is a test score: the average error over cases it did not train on. It answers “how well does this model do, on average, on cases like the ones it was tested on?”\nThe person who signs is asking something else: “is this answer, at this point, good enough to act on?” The two questions come apart in three places. The point in question may lie where no test case was. The score may have been judged against a bar that was chosen after the results came in. And the model gives no warning when it is guessing. A surrogate will answer questions it should not, and it sounds just as sure doing so.\n\n\n\nThe two questions side by side, and the three places they come apart."
+  },
+  {
+    "objectID": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#what-we-already-do-for-solver-runs",
+    "href": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#what-we-already-do-for-solver-runs",
+    "title": "Who signs off a surrogate?",
+    "section": "What we already do for solver runs",
+    "text": "What we already do for solver runs\nSimulation process and data management (SPDM) exists because solver results get relied on. A good SPDM records which inputs, which solver version and which mesh produced a result, who ran it, and who approved it for use. When a number is questioned months later, you can walk back from it to everything that made it.\nTrained models mostly sit outside that record. A surrogate is a file of weights, made by one training run, from the results of many solver runs. Which runs those were, which were held back, which training run made the file and who decided it was fit for use: too often that lives in someone’s folder and memory.\n\n\n\nWhat a solver result’s record holds, next to what a trained model usually has.\n\n\nI come at this from the release side. For most of my career my job was to decide whether simulation software was right before customers relied on it: first on CAD, then on cloud simulation, then leading verification of Ansys Minerva, the simulation data management product, through more than eight major releases. A release needed evidence and a signature. Now I train surrogates, and I keep asking them the same question.\nPublic standards already ask it of models in general. NASA’s Standard for Models and Simulations (NASA-STD-7009B) says acceptance criteria are defined by the program or project and approved by its technical authority. ASME V&V 40-2018, written for medical devices, says the credibility a model needs should match how far a decision relies on it and what a wrong decision would cost.\nMy position: a surrogate should earn its release the way a simulation result does. Here are the five things I would want in front of me before signing."
+  },
+  {
+    "objectID": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#limits-written-first",
+    "href": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#limits-written-first",
+    "title": "Who signs off a surrogate?",
+    "section": "1. Limits written first",
+    "text": "1. Limits written first\nThe acceptable error, in physical units, is written down before any model exists, together with the reference the model has to beat. “Lift within a stated tolerance” means something to the person who signs. A coefficient of determination close to one does not.\nThe failure this prevents is choosing the bar after seeing the scores. I learned it on a forecasting problem: predicting a near-wall velocity signal from a channel-flow simulation. Recurrent networks more than halved the error of persistence, the usual baseline that just repeats the last value. Against that bar they looked good. Then a linear model fitted in 42 ms came out 77 times better than the best network. The networks did not change; the baseline decided the verdict. So the limit and the baseline are both chosen beforehand.\n\n\n\nPersistence, the best network and the linear model on the same test windows (log scale)."
+  },
+  {
+    "objectID": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#a-test-nobody-has-seen",
+    "href": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#a-test-nobody-has-seen",
+    "title": "Who signs off a surrogate?",
+    "section": "2. A test nobody has seen",
+    "text": "2. A test nobody has seen\nSome simulation runs are set aside before training starts and opened once, at the end, to judge the finished model.\nThe failure this prevents is slow leakage. A test set that is looked at during development stops being a test. Every time a model or a setting is kept because it scored better on those runs, a little of the test moves into the choice, and the final score flatters the model by an amount nobody can measure afterwards."
+  },
+  {
+    "objectID": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#a-model-that-says-how-sure-it-is-and-a-check-that-it-is-honest",
+    "href": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#a-model-that-says-how-sure-it-is-and-a-check-that-it-is-honest",
+    "title": "Who signs off a surrogate?",
+    "section": "3. A model that says how sure it is, and a check that it is honest",
+    "text": "3. A model that says how sure it is, and a check that it is honest\nA surrogate should report its confidence with every answer. And that confidence needs its own test, because a confidence nobody has checked is decoration.\nIn my airfoil design project I trained three copies of a model chain and used their disagreement as its confidence. On the 111 test cases, the spread and the actual error had a Spearman correlation of 0.29, and the 20 % of cases with the largest spread carried 1.5 times the error of the rest. So the spread was a useful flag, but not an error bar. I only know that because I checked it against known answers."
+  },
+  {
+    "objectID": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#a-refusal",
+    "href": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#a-refusal",
+    "title": "Who signs off a surrogate?",
+    "section": "4. A refusal",
+    "text": "4. A refusal\nOutside what the model was trained and tested on, the right answer is “run the solver”. A refusal is not the surrogate failing; it is the surrogate being honest about where its evidence ends.\nThe same project shows why this is harder than it sounds. I used three models to search 3,600 candidate airfoils for the best lift-to-drag ratio. Every pick had a thickness of 5.09 %, the thinnest section in the data: the search had run to the edge of the training box. Yet by distance to the nearest training case in the model’s five inputs, the picks looked ordinary, at the 42nd and 60th percentile of the 111 test cases. That distance check passed them, and they sat inside the input ranges, at the very edge. Only the disagreement between models caught them: the models did not agree on the best camber, and at the picks the spread between three training seeds was 2.6 to 4.5 times its median over the whole grid."
+  },
+  {
+    "objectID": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#a-trail",
+    "href": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#a-trail",
+    "title": "Who signs off a surrogate?",
+    "section": "5. A trail",
+    "text": "5. A trail\nFrom any answer, there is a way back to the data, the training run and the person who released the model.\nThe failure this prevents is a model that outlives everyone’s memory of it. When an answer is questioned in a year, when the solver behind the training data is updated, or when a new kind of design turns up, the first question is “which model gave this, trained on what?” Without a trail the honest reply is “we don’t know”, and every answer that model ever gave is in doubt at once. Solver results have that trail. Models should too."
+  },
+  {
+    "objectID": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#what-this-does-not-solve",
+    "href": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#what-this-does-not-solve",
+    "title": "Who signs off a surrogate?",
+    "section": "What this does not solve",
+    "text": "What this does not solve\n\nThin data. With few simulation runs, holding some back hurts training, and three copies of a model disagreeing tell you little. These five things make the shortfall visible. They do not fill it.\nA range check is not enough. In my design search, the picks passed a distance check on the model’s five inputs and sat inside the input ranges, and only disagreement between models caught them. And disagreement is not proof either: several models can agree and all be wrong together, where none of them had data.\nExtrapolation is sometimes the point. A new design outside the old envelope is exactly where people want a fast answer. Refusing there is right, and it means the surrogate saves no time where it was most wanted.\nHeld-back runs cost money. Each sealed run may be hours of solver time that the model never learns from. That is the price of an honest number, and it is a real price.\nA signature does not make a model right. It makes a named person responsible for having checked, which is what it does for a simulation result too."
+  },
+  {
+    "objectID": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#where-i-am-going-with-this",
+    "href": "posts/2026-12-02-who-signs-off-a-surrogate/index.html#where-i-am-going-with-this",
+    "title": "Who signs off a surrogate?",
+    "section": "Where I am going with this",
+    "text": "Where I am going with this\nI have trained these models and published where they failed, and I am now building something on this idea. I will share more when it is ready.\nA question for anyone who has a surrogate in use: who signed it off, and what did they look at before they did?\n\n\n\nsurrogate modelling\nverification and validation\nsimulation data management\n\nRead with this postTrust · ProjectForecasting a turbulence signallinear model: 77–258× better than every networkbaseline won · linear modelModels · ProjectEight numbers per flow field40,960 → 8 values per fieldheld · weak at the data edge\nMore writing← PreviousStart here · Oct 6, 2026 · 3 minStart here: what this blog is for"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "I build AI for engineering: physics-AI models, and agents and the harnesses around them. I test it the way engineering software is tested before customers rely on it: repeated runs, a simple baseline, and the verdict stated either way.\nOn this site, what I build is filed under Models and Agents, and what I evaluate under Trust."
+  },
+  {
+    "objectID": "about.html#what-i-work-on",
+    "href": "about.html#what-i-work-on",
+    "title": "About",
+    "section": "What I work on",
+    "text": "What I work on\nSince early 2026 I have worked independently. I have published nine physics-AI projects, each with executed notebooks, code and a written report. Four of them:\n\nA flap controller trained inside a CFD-built surrogate: deep reinforcement learning holds an airfoil’s lift through gusts, with the aerodynamics learned from 489 RANS simulations.\nEight numbers per flow field: POD and a β-VAE compress whole RANS fields; a surrogate on top screens 3,600 airfoils.\nForecasting a turbulence signal: recurrent networks halve persistence, and a linear model fitted in 42 ms beats them all.\nOne U-Net, two questions: one network sharpens turbulent channel-flow fields to a third of bicubic’s error, and cannot step them in time beyond the mean flow.\n\nEvery trained number in them is repeated over three seeds and compared with a simple baseline, and each page states its verdict either way.\nI also work on AI engineering: agents with guardrails I can test, evaluation of AI systems, and daily work with AI coding tools.\nWhat I am building now, independently and from scratch: a governed path for surrogate models inside simulation data management; more soon."
+  },
+  {
+    "objectID": "about.html#where-i-come-from",
+    "href": "about.html#where-i-come-from",
+    "title": "About",
+    "section": "Where I come from",
+    "text": "Where I come from\n\n\n\nFrom CAD to AI for engineering\n2010 to early 2026 at SpaceClaim and Ansys, then independent\n\nCAD2010CAD design engineer, then SpaceClaimEarly QA team for direct-modelling CAD; benchmarked a blending tool on two geometry kernels\nCloudAnsys Enterprise Cloud on AWSWrote the test plan and certified the platform\nSPDMAnsys MinervaLed verification through more than eight major releases, a customer go-live and HPC job submission\nAI for engineeringearly 2026Independent since early 2026Published physics-AI projects and agents with testable guardrails\n\n\nMy path from CAD to AI for engineering.\n\nI started as a CAD design engineer. From 2010 to early 2026 I worked on simulation software at SpaceClaim, the direct-modelling CAD tool that later became part of Ansys, and at Ansys. At SpaceClaim I was on the early QA team, where I benchmarked a blending tool on two geometry kernels. On Ansys Enterprise Cloud on AWS I wrote the test plan and certified the platform. On Ansys Minerva, the simulation data management product, I led verification through more than eight major releases, including a customer production go-live and job submission to high-performance computing. More than a decade of that work was in simulation process and data management.\nI hold an MS in Mechanical Engineering from Northeastern University."
+  },
+  {
+    "objectID": "about.html#what-i-am-looking-for",
+    "href": "about.html#what-i-am-looking-for",
+    "title": "About",
+    "section": "What I am looking for",
+    "text": "What I am looking for\nRoles where simulation, data and AI meet: solutions architecture and applications engineering for simulation data management and AI, forward deployed engineering for physics AI, AI evaluation, and applied AI for CAE, CAD and PLM software. Remote in the United States, Raleigh-Durham, Boston or Austin, or relocation for the right role.\n\nGitHub: https://github.com/vamsigudipati\nLinkedIn: https://www.linkedin.com/in/vamsigudipati/"
+  },
+  {
+    "objectID": "blog.html",
+    "href": "blog.html",
+    "title": "Blog",
+    "section": "",
+    "text": "All 2\nTrust 1\nModels 0\nAgents 0\nStart here 1\n\n\n\n\n\n\nTrust · Dec 2, 2026 · 9 min\nWho signs off a surrogate?\nA surrogate model answers in milliseconds and sounds just as sure outside its data as inside it, so I think it should earn its release the way a simulation result does.\nsurrogate modellingverification and validationsimulation data management\n\n\n\n\n\nStart here · Oct 6, 2026 · 3 min\nStart here: what this blog is for\nWho this blog is for, the question it keeps coming back to, and where to begin.\nmeta\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "posts/2026-10-06-welcome/index.html",
+    "href": "posts/2026-10-06-welcome/index.html",
+    "title": "Start here: what this blog is for",
+    "section": "",
+    "text": "Who this is for\n  The question I keep coming back to\n  How I work\n  What you will find\n  Where to begin"
+  },
+  {
+    "objectID": "posts/2026-10-06-welcome/index.html#who-this-is-for",
+    "href": "posts/2026-10-06-welcome/index.html#who-this-is-for",
+    "title": "Start here: what this blog is for",
+    "section": "Who this is for",
+    "text": "Who this is for\nTwo kinds of reader, mostly. Engineers who use simulation every day and wonder how far they can trust machine learning inside it, and the agents being built around it. And people from machine learning who want to see how an engineer judges a model: against the physics, against a simple baseline, and against the decision it will feed."
+  },
+  {
+    "objectID": "posts/2026-10-06-welcome/index.html#the-question-i-keep-coming-back-to",
+    "href": "posts/2026-10-06-welcome/index.html#the-question-i-keep-coming-back-to",
+    "title": "Start here: what this blog is for",
+    "section": "The question I keep coming back to",
+    "text": "The question I keep coming back to\nWhen can a model’s answer be relied on for an engineering decision?\nA trained model can be fast, smooth and confident, and still be wrong where nobody checked. Before this work I spent years deciding whether simulation software was right before customers relied on it. Now I train models for simulation, and I ask them the same question. Every post here is a piece of the answer."
+  },
+  {
+    "objectID": "posts/2026-10-06-welcome/index.html#how-i-work",
+    "href": "posts/2026-10-06-welcome/index.html#how-i-work",
+    "title": "Start here: what this blog is for",
+    "section": "How I work",
+    "text": "How I work\nThese are promises, so you can hold me to them.\n\nThree seeds. Every trained number is repeated over three seeds and shown with its spread. One run is an anecdote.\nA simple baseline. Every model is compared with the simplest method that could do the job: persistence, a linear fit, bicubic interpolation, POD. A network that cannot beat them has not earned its complexity.\nThe verdict either way. If the baseline wins, I say so.\nFailures published. A method that broke, a split that fooled me, a result that did not hold when I ran it again: those go in too."
+  },
+  {
+    "objectID": "posts/2026-10-06-welcome/index.html#what-you-will-find",
+    "href": "posts/2026-10-06-welcome/index.html#what-you-will-find",
+    "title": "Start here: what this blog is for",
+    "section": "What you will find",
+    "text": "What you will find\n\nConcepts explained from the basics, each one drawn before it is written.\nResults from my own runs, on physics-AI models and on agents, with the numbers, the code and the limits.\nPieces on releasing models responsibly: what a reviewer should see before a trained model is trusted with a decision."
+  },
+  {
+    "objectID": "posts/2026-10-06-welcome/index.html#where-to-begin",
+    "href": "posts/2026-10-06-welcome/index.html#where-to-begin",
+    "title": "Start here: what this blog is for",
+    "section": "Where to begin",
+    "text": "Where to begin\nIf you read one post, read Who signs off a surrogate?. It sets out the five things I want in place before a trained model is released.\nThen pick a project from the Projects page. Three that show the habits above:\n\nForecasting a turbulence signal: recurrent networks halve persistence on a near-wall velocity signal, and on the same windows a linear model fitted in 42 ms beats them all.\nEight numbers per flow field: POD and a β-VAE compress whole RANS fields, and a surrogate on top screens 3,600 airfoils.\nOne U-Net, two questions: the same network sharpens turbulent channel-flow fields to a third of bicubic’s error on every test plane, and cannot step them in time beyond the mean flow.\n\nEach project page says what I built, what I measured, and which results held up when I ran them again.\n\n\n\nmeta\n\nRead with this postTrust · ProjectForecasting a turbulence signallinear model: 77–258× better than every networkbaseline won · linear modelModels · ProjectEight numbers per flow field40,960 → 8 values per fieldheld · weak at the data edgeModels · ProjectOne U-Net, two questions0.365 × bicubic error, all 868 test planespartly · space yes, time no\nMore writingNext →Trust · Dec 2, 2026 · 9 minWho signs off a surrogate?"
+  }
+]

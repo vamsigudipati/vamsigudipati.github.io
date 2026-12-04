@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>Vamsi Gudipati</title>
+<link>https://vamsigudipati.github.io/blog.html</link>
+<atom:link href="https://vamsigudipati.github.io/blog.xml" rel="self" type="application/rss+xml"/>
+<description>Machine learning for simulation: projects, guides and notes on scientific machine learning and CFD.</description>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Who signs off a surrogate?</title>
+  <dc:creator>Vamsi Gudipati</dc:creator>
+  <link>https://vamsigudipati.github.io/posts/2026-12-02-who-signs-off-a-surrogate/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/release-sheet.gif" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="The release sheet. The curve at the top is an illustration, not data."><img src="https://vamsigudipati.github.io/posts/2026-12-02-who-signs-off-a-surrogate/figures/release-sheet.gif" class="img-fluid figure-img" alt="Poster titled Who signs off a surrogate. Top panel, labelled as an illustration with no data: a prediction curve with a confidence band that is narrow inside a marked tested range and widens outside it, where the region is hatched and labelled run the solver; dashed lines mark the acceptable error. Bottom panel, a release sheet with five ticked lines: limits written first, a test nobody has seen, confidence that is checked, a refusal, a trail; then released by a named person, only when every line holds."></a></p>
+<figcaption>The release sheet. The curve at the top is an illustration, not data.</figcaption>
+</figure>
+</div>
+<section id="a-question-in-a-design-review" class="level2">
+<h2 class="anchored" data-anchor-id="a-question-in-a-design-review">A question in a design review</h2>
+<p>Picture a design review. An engineer has swept a few thousand design variants through a surrogate model over lunch. Each answer took milliseconds; the solver that produced the training data needs hours per case. The best variant is on the screen, and the room has to decide whether to commit to it.</p>
+<p>Nobody asks whether the network trained well. The question is simpler and harder: who puts their name under this answer?</p>
+</section>
+<section id="a-good-test-score-is-not-a-signature" class="level2">
+<h2 class="anchored" data-anchor-id="a-good-test-score-is-not-a-signature">A good test score is not a signature</h2>
+<p>The usual evidence for a surrogate is a test score: the average error over cases it did not train on. It answers “how well does this model do, on average, on cases like the ones it was tested on?”</p>
+<p>The person who signs is asking something else: “is this answer, at this point, good enough to act on?” The two questions come apart in three places. The point in question may lie where no test case was. The score may have been judged against a bar that was chosen after the results came in. And the model gives no warning when it is guessing. A surrogate will answer questions it should not, and it sounds just as sure doing so.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/two-questions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="The two questions side by side, and the three places they come apart."><img src="https://vamsigudipati.github.io/posts/2026-12-02-who-signs-off-a-surrogate/figures/two-questions.png" class="img-fluid figure-img" alt="Table titled Two different questions. Column one, what a test score answers; column two, what the person signing asks. The question: how well does this model do, on average, on cases like the ones it was tested on, against is this answer, at this point, good enough to act on. Where: on cases like the tested ones, against at this point, which may lie where no test case was. The bar: possibly one chosen after the results came in, against one set before the results came in. A warning: none, the model sounds just as sure when it is guessing, against needs to know when the model is guessing."></a></p>
+<figcaption>The two questions side by side, and the three places they come apart.</figcaption>
+</figure>
+</div>
+</section>
+<section id="what-we-already-do-for-solver-runs" class="level2">
+<h2 class="anchored" data-anchor-id="what-we-already-do-for-solver-runs">What we already do for solver runs</h2>
+<p>Simulation process and data management (SPDM) exists because solver results get relied on. A good SPDM records which inputs, which solver version and which mesh produced a result, who ran it, and who approved it for use. When a number is questioned months later, you can walk back from it to everything that made it.</p>
+<p>Trained models mostly sit outside that record. A surrogate is a file of weights, made by one training run, from the results of many solver runs. Which runs those were, which were held back, which training run made the file and who decided it was fit for use: too often that lives in someone’s folder and memory.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/solver-vs-model-record.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="What a solver result’s record holds, next to what a trained model usually has."><img src="https://vamsigudipati.github.io/posts/2026-12-02-who-signs-off-a-surrogate/figures/solver-vs-model-record.png" class="img-fluid figure-img" alt="Table titled What the record holds. Three rows: what went in (inputs, solver version and mesh; for a model, the runs it learned from and the runs held back), what made it (who ran it; for a model, the training run that made the file), and fit for use (who approved it, or decided it was fit for use). The solver result column has a tick in every row. The trained model column reads in someone's folder, in memory, in memory."></a></p>
+<figcaption>What a solver result’s record holds, next to what a trained model usually has.</figcaption>
+</figure>
+</div>
+<p>I come at this from the release side. For most of my career my job was to decide whether simulation software was right before customers relied on it: first on CAD, then on cloud simulation, then leading verification of Ansys Minerva, the simulation data management product, through more than eight major releases. A release needed evidence and a signature. Now I train surrogates, and I keep asking them the same question.</p>
+<p>Public standards already ask it of models in general. NASA’s <a href="https://standards.nasa.gov/standard/NASA/NASA-STD-7009">Standard for Models and Simulations (NASA-STD-7009B)</a> says acceptance criteria are defined by the program or project and approved by its technical authority. <a href="https://www.asme.org/codes-standards/find-codes-standards/assessing-credibility-of-computational-modeling-through-verification-and-validation-application-to-medical-devices">ASME V&amp;V 40-2018</a>, written for medical devices, says the credibility a model needs should match how far a decision relies on it and what a wrong decision would cost.</p>
+<p>My position: a surrogate should earn its release the way a simulation result does. Here are the five things I would want in front of me before signing.</p>
+</section>
+<section id="limits-written-first" class="level2">
+<h2 class="anchored" data-anchor-id="limits-written-first">1. Limits written first</h2>
+<p>The acceptable error, in physical units, is written down before any model exists, together with the reference the model has to beat. “Lift within a stated tolerance” means something to the person who signs. A coefficient of determination close to one does not.</p>
+<p>The failure this prevents is choosing the bar after seeing the scores. I learned it on a forecasting problem: <a href="https://vamsigudipati.github.io/cfd-signal-forecasting-rnn-transformer.html">predicting a near-wall velocity signal from a channel-flow simulation</a>. Recurrent networks more than halved the error of persistence, the usual baseline that just repeats the last value. Against that bar they looked good. Then a linear model fitted in 42 ms came out 77 times better than the best network. The networks did not change; the baseline decided the verdict. So the limit and the baseline are both chosen beforehand.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/baseline-decides.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Persistence, the best network and the linear model on the same test windows (log scale)."><img src="https://vamsigudipati.github.io/posts/2026-12-02-who-signs-off-a-surrogate/figures/baseline-decides.png" class="img-fluid figure-img" alt="Horizontal bar chart on a log scale, titled The baseline decides the verdict. Test error over the ten-step window, lower is better: persistence 0.1028; best network, a SimpleRNN, 0.0306 plus or minus 0.0026 over three seeds; linear model 0.000399, highlighted. A note says the linear model, fitted in 42 ms, is 77 times better than the best network."></a></p>
+<figcaption>Persistence, the best network and the linear model on the same test windows (log scale).</figcaption>
+</figure>
+</div>
+</section>
+<section id="a-test-nobody-has-seen" class="level2">
+<h2 class="anchored" data-anchor-id="a-test-nobody-has-seen">2. A test nobody has seen</h2>
+<p>Some simulation runs are set aside before training starts and opened once, at the end, to judge the finished model.</p>
+<p>The failure this prevents is slow leakage. A test set that is looked at during development stops being a test. Every time a model or a setting is kept because it scored better on those runs, a little of the test moves into the choice, and the final score flatters the model by an amount nobody can measure afterwards.</p>
+</section>
+<section id="a-model-that-says-how-sure-it-is-and-a-check-that-it-is-honest" class="level2">
+<h2 class="anchored" data-anchor-id="a-model-that-says-how-sure-it-is-and-a-check-that-it-is-honest">3. A model that says how sure it is, and a check that it is honest</h2>
+<p>A surrogate should report its confidence with every answer. And that confidence needs its own test, because a confidence nobody has checked is decoration.</p>
+<p>In my <a href="https://vamsigudipati.github.io/airfoil-rom-betavae-design.html">airfoil design project</a> I trained three copies of a model chain and used their disagreement as its confidence. On the 111 test cases, the spread and the actual error had a Spearman correlation of 0.29, and the 20 % of cases with the largest spread carried 1.5 times the error of the rest. So the spread was a useful flag, but not an error bar. I only know that because I checked it against known answers.</p>
+</section>
+<section id="a-refusal" class="level2">
+<h2 class="anchored" data-anchor-id="a-refusal">4. A refusal</h2>
+<p>Outside what the model was trained and tested on, the right answer is “run the solver”. A refusal is not the surrogate failing; it is the surrogate being honest about where its evidence ends.</p>
+<p>The same project shows why this is harder than it sounds. I used three models to search 3,600 candidate airfoils for the best lift-to-drag ratio. Every pick had a thickness of 5.09 %, the thinnest section in the data: the search had run to the edge of the training box. Yet by distance to the nearest training case in the model’s five inputs, the picks looked ordinary, at the 42nd and 60th percentile of the 111 test cases. That distance check passed them, and they sat inside the input ranges, at the very edge. Only the disagreement between models caught them: the models did not agree on the best camber, and at the picks the spread between three training seeds was 2.6 to 4.5 times its median over the whole grid.</p>
+</section>
+<section id="a-trail" class="level2">
+<h2 class="anchored" data-anchor-id="a-trail">5. A trail</h2>
+<p>From any answer, there is a way back to the data, the training run and the person who released the model.</p>
+<p>The failure this prevents is a model that outlives everyone’s memory of it. When an answer is questioned in a year, when the solver behind the training data is updated, or when a new kind of design turns up, the first question is “which model gave this, trained on what?” Without a trail the honest reply is “we don’t know”, and every answer that model ever gave is in doubt at once. Solver results have that trail. Models should too.</p>
+</section>
+<section id="what-this-does-not-solve" class="level2">
+<h2 class="anchored" data-anchor-id="what-this-does-not-solve">What this does not solve</h2>
+<ul>
+<li><strong>Thin data.</strong> With few simulation runs, holding some back hurts training, and three copies of a model disagreeing tell you little. These five things make the shortfall visible. They do not fill it.</li>
+<li><strong>A range check is not enough.</strong> In my design search, the picks passed a distance check on the model’s five inputs and sat inside the input ranges, and only disagreement between models caught them. And disagreement is not proof either: several models can agree and all be wrong together, where none of them had data.</li>
+<li><strong>Extrapolation is sometimes the point.</strong> A new design outside the old envelope is exactly where people want a fast answer. Refusing there is right, and it means the surrogate saves no time where it was most wanted.</li>
+<li><strong>Held-back runs cost money.</strong> Each sealed run may be hours of solver time that the model never learns from. That is the price of an honest number, and it is a real price.</li>
+<li><strong>A signature does not make a model right.</strong> It makes a named person responsible for having checked, which is what it does for a simulation result too.</li>
+</ul>
+</section>
+<section id="where-i-am-going-with-this" class="level2">
+<h2 class="anchored" data-anchor-id="where-i-am-going-with-this">Where I am going with this</h2>
+<p>I have trained these models and published where they failed, and I am now building something on this idea. I will share more when it is ready.</p>
+<p>A question for anyone who has a surrogate in use: who signed it off, and what did they look at before they did?</p>
+
+
+<div class="pc-after"><ul class="pc-tags" aria-label="Categories">
+<li>surrogate modelling</li>
+<li>verification and validation</li>
+<li>simulation data management</li>
+</ul>
+<section class="pc-related" aria-labelledby="pc-related-title"><h2 id="pc-related-title" class="pc-section-title anchored">Read with this post</h2><div class="pc-proj-grid"><a class="pc-proj" href="../../cfd-signal-forecasting-rnn-transformer.html"><span class="pc-proj-thumb"><img src="https://vamsigudipati.github.io/figures/thumbs/cfd-signal-forecasting-rnn-transformer.svg" alt="Test error over the ten-step window, three seeds. All three recurrent networks halve persistence; the dense network barely improves on it. The two linear marks are from Stage 4." loading="lazy"></span><span class="pc-proj-body"><span class="pc-proj-eyebrow">Trust · Project</span><span class="pc-proj-title">Forecasting a turbulence signal</span><span class="pc-proj-metric">linear model: 77–258× better than every network</span><span class="pc-proj-verdict"><span class="pc-chip pc-chip-baseline">baseline won</span><span class="pc-qual"> · linear model</span></span></span></a><a class="pc-proj" href="../../airfoil-rom-betavae-design.html"><span class="pc-proj-thumb"><img src="https://vamsigudipati.github.io/figures/thumbs/airfoil-rom-betavae-design.jpg" alt="Latent traversal. Change of the decoded pressure field when one coordinate moves from −2σ to +2σ with the others at their mean; black: outline of the decoded mean shape. The α coordinates move the suction peak, the thickness coordinates make a symmetric change above and below the body." loading="lazy"></span><span class="pc-proj-body"><span class="pc-proj-eyebrow">Models · Project</span><span class="pc-proj-title">Eight numbers per flow field</span><span class="pc-proj-metric">40,960 → 8 values per field</span><span class="pc-proj-verdict"><span class="pc-chip pc-chip-held">held</span><span class="pc-qual"> · weak at the data edge</span></span></span></a></div></section>
+</div>
+</section>
+
+ ]]></description>
+  <category>surrogate modelling</category>
+  <category>verification and validation</category>
+  <category>simulation data management</category>
+  <guid>https://vamsigudipati.github.io/posts/2026-12-02-who-signs-off-a-surrogate/</guid>
+  <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://vamsigudipati.github.io/posts/2026-12-02-who-signs-off-a-surrogate/figures/release-sheet.png" medium="image" type="image/png" height="180" width="144"/>
+</item>
+<item>
+  <title>Start here: what this blog is for</title>
+  <dc:creator>Vamsi Gudipati</dc:creator>
+  <link>https://vamsigudipati.github.io/posts/2026-10-06-welcome/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/how-i-test.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="The four promises behind every post and project here."><img src="https://vamsigudipati.github.io/posts/2026-10-06-welcome/figures/how-i-test.png" class="img-fluid figure-img" alt="Checklist titled How I test what I publish, with four ticked lines. Three seeds: every trained number is repeated over three seeds, with its spread. A simple baseline: every model is compared with the simplest method that could work. The verdict either way: if the baseline wins, the post says so. Failures published: what broke, and what did not hold when I ran it again, goes in too."></a></p>
+<figcaption>The four promises behind every post and project here.</figcaption>
+</figure>
+</div>
+<section id="who-this-is-for" class="level2">
+<h2 class="anchored" data-anchor-id="who-this-is-for">Who this is for</h2>
+<p>Two kinds of reader, mostly. Engineers who use simulation every day and wonder how far they can trust machine learning inside it, and the agents being built around it. And people from machine learning who want to see how an engineer judges a model: against the physics, against a simple baseline, and against the decision it will feed.</p>
+</section>
+<section id="the-question-i-keep-coming-back-to" class="level2">
+<h2 class="anchored" data-anchor-id="the-question-i-keep-coming-back-to">The question I keep coming back to</h2>
+<p>When can a model’s answer be relied on for an engineering decision?</p>
+<p>A trained model can be fast, smooth and confident, and still be wrong where nobody checked. Before this work I spent years deciding whether simulation software was right before customers relied on it. Now I train models for simulation, and I ask them the same question. Every post here is a piece of the answer.</p>
+</section>
+<section id="how-i-work" class="level2">
+<h2 class="anchored" data-anchor-id="how-i-work">How I work</h2>
+<p>These are promises, so you can hold me to them.</p>
+<ul>
+<li><strong>Three seeds.</strong> Every trained number is repeated over three seeds and shown with its spread. One run is an anecdote.</li>
+<li><strong>A simple baseline.</strong> Every model is compared with the simplest method that could do the job: persistence, a linear fit, bicubic interpolation, POD. A network that cannot beat them has not earned its complexity.</li>
+<li><strong>The verdict either way.</strong> If the baseline wins, I say so.</li>
+<li><strong>Failures published.</strong> A method that broke, a split that fooled me, a result that did not hold when I ran it again: those go in too.</li>
+</ul>
+</section>
+<section id="what-you-will-find" class="level2">
+<h2 class="anchored" data-anchor-id="what-you-will-find">What you will find</h2>
+<ul>
+<li>Concepts explained from the basics, each one drawn before it is written.</li>
+<li>Results from my own runs, on physics-AI models and on agents, with the numbers, the code and the limits.</li>
+<li>Pieces on releasing models responsibly: what a reviewer should see before a trained model is trusted with a decision.</li>
+</ul>
+</section>
+<section id="where-to-begin" class="level2">
+<h2 class="anchored" data-anchor-id="where-to-begin">Where to begin</h2>
+<p>If you read one post, read <a href="../../posts/2026-12-02-who-signs-off-a-surrogate/index.html">Who signs off a surrogate?</a>. It sets out the five things I want in place before a trained model is released.</p>
+<p>Then pick a project from the <a href="https://vamsigudipati.github.io/#projects">Projects page</a>. Three that show the habits above:</p>
+<ul>
+<li><a href="https://vamsigudipati.github.io/cfd-signal-forecasting-rnn-transformer.html">Forecasting a turbulence signal</a>: recurrent networks halve persistence on a near-wall velocity signal, and on the same windows a linear model fitted in 42 ms beats them all.</li>
+<li><a href="https://vamsigudipati.github.io/airfoil-rom-betavae-design.html">Eight numbers per flow field</a>: POD and a β-VAE compress whole RANS fields, and a surrogate on top screens 3,600 airfoils.</li>
+<li><a href="https://vamsigudipati.github.io/unet-turbulent-fields.html">One U-Net, two questions</a>: the same network sharpens turbulent channel-flow fields to a third of bicubic’s error on every test plane, and cannot step them in time beyond the mean flow.</li>
+</ul>
+<p>Each project page says what I built, what I measured, and which results held up when I ran them again.</p>
+
+
+<div class="pc-after"><ul class="pc-tags" aria-label="Categories">
+<li>meta</li>
+</ul>
+<section class="pc-related" aria-labelledby="pc-related-title"><h2 id="pc-related-title" class="pc-section-title anchored">Read with this post</h2><div class="pc-proj-grid"><a class="pc-proj" href="../../cfd-signal-forecasting-rnn-transformer.html"><span class="pc-proj-thumb"><img src="https://vamsigudipati.github.io/figures/thumbs/cfd-signal-forecasting-rnn-transformer.svg" alt="Test error over the ten-step window, three seeds. All three recurrent networks halve persistence; the dense network barely improves on it. The two linear marks are from Stage 4." loading="lazy"></span><span class="pc-proj-body"><span class="pc-proj-eyebrow">Trust · Project</span><span class="pc-proj-title">Forecasting a turbulence signal</span><span class="pc-proj-metric">linear model: 77–258× better than every network</span><span class="pc-proj-verdict"><span class="pc-chip pc-chip-baseline">baseline won</span><span class="pc-qual"> · linear model</span></span></span></a><a class="pc-proj" href="../../airfoil-rom-betavae-design.html"><span class="pc-proj-thumb"><img src="https://vamsigudipati.github.io/figures/thumbs/airfoil-rom-betavae-design.jpg" alt="Latent traversal. Change of the decoded pressure field when one coordinate moves from −2σ to +2σ with the others at their mean; black: outline of the decoded mean shape. The α coordinates move the suction peak, the thickness coordinates make a symmetric change above and below the body." loading="lazy"></span><span class="pc-proj-body"><span class="pc-proj-eyebrow">Models · Project</span><span class="pc-proj-title">Eight numbers per flow field</span><span class="pc-proj-metric">40,960 → 8 values per field</span><span class="pc-proj-verdict"><span class="pc-chip pc-chip-held">held</span><span class="pc-qual"> · weak at the data edge</span></span></span></a><a class="pc-proj" href="../../unet-turbulent-fields.html"><span class="pc-proj-thumb"><img src="https://vamsigudipati.github.io/figures/thumbs/unet-turbulent-fields.jpg" alt="The main training after 25 epochs. A fixed validation plane as coarse input, U-Net prediction and fine target, with the training and validation loss per epoch; the dashed line is the interpolation reference." loading="lazy"></span><span class="pc-proj-body"><span class="pc-proj-eyebrow">Models · Project</span><span class="pc-proj-title">One U-Net, two questions</span><span class="pc-proj-metric">0.365 × bicubic error, all 868 test planes</span><span class="pc-proj-verdict"><span class="pc-chip pc-chip-partly">partly</span><span class="pc-qual"> · space yes, time no</span></span></span></a></div></section>
+</div>
+</section>
+
+ ]]></description>
+  <category>meta</category>
+  <guid>https://vamsigudipati.github.io/posts/2026-10-06-welcome/</guid>
+  <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://vamsigudipati.github.io/posts/2026-10-06-welcome/figures/how-i-test.png" medium="image" type="image/png" height="111" width="144"/>
+</item>
+</channel>
+</rss>
