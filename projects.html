@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects · Vamsi Gudipati · AI for Engineering</title>
+<meta name="description" content="Twelve projects in three tracks. Each card gives one result and the verdict its project page reaches, including where a simple baseline won.">
+<meta name="author" content="Vamsi Gudipati">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vamsigudipati.github.io/projects.html">
+<meta property="og:title" content="Projects · Vamsi Gudipati · AI for Engineering">
+<meta property="og:description" content="Twelve projects in three tracks. Each card gives one result and the verdict its project page reaches, including where a simple baseline won.">
+<meta property="og:image" content="https://vamsigudipati.github.io/assets/og/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vamsi Gudipati · AI for Engineering. I build AI for engineering, and I test it the way engineering software is tested.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projects · Vamsi Gudipati · AI for Engineering">
+<meta name="twitter:description" content="Twelve projects in three tracks. Each card gives one result and the verdict its project page reaches, including where a simple baseline won.">
+<meta name="twitter:image" content="https://vamsigudipati.github.io/assets/og/site.png">
+<meta name="twitter:image:alt" content="Vamsi Gudipati · AI for Engineering. I build AI for engineering, and I test it the way engineering software is tested.">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 64 64&quot;&gt;&lt;rect width=&quot;64&quot; height=&quot;64&quot; rx=&quot;12&quot; fill=&quot;%2313222C&quot;/&gt;&lt;path d=&quot;M6 38 C16 26 36 24 58 32 C40 37 22 40 6 38 Z&quot; fill=&quot;%23F5F7F6&quot;/&gt;&lt;path d=&quot;M6 24 C20 14 40 13 58 21&quot; fill=&quot;none&quot; stroke=&quot;%235CC0C8&quot; stroke-width=&quot;4&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;">
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){var q=localStorage.getItem('quarto-color-scheme');t=q==='alternate'?'dark':(q==='default'?'light':null);}}catch(e){}if(t)d.setAttribute('data-theme',t);})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>/* Site design tokens: one source for the two hand-built families
+   (home page from build_home.py, project pages from build.py) and the guide.
+   The Quarto pages take the same values from _design/_tokens.scss.
+   Not imported anywhere yet (phase A1 wires it in).
+
+   Light is the default. Dark applies under prefers-color-scheme: dark unless
+   data-theme="light" is set, and always under data-theme="dark".
+   One type system in both modes; only the colours change.
+
+   Fonts (Google Fonts):
+   https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap
+
+   Breakpoints (custom properties cannot be used in media queries, so these are
+   written as numbers): 860px (side nav collapses), 760px (phone). */
+
+:root{
+  /* Surfaces and text */
+  --ground:#F5F7F6;
+  --surface:#FFFFFF;
+  --soft:#E8EEED;
+  --line:#D5DCDE;
+  --ink:#13222C;
+  --muted:#586773;
+  --accent:#0E6F7A;
+  --accent-soft:#E2F1F5;
+  --ember:#B4531A;
+
+  /* Verdict chips: background / text */
+  --chip-held-bg:#D9F2EE;     --chip-held-fg:#0B5E57;
+  --chip-partly-bg:#FEF3C7;   --chip-partly-fg:#7C4A03;
+  --chip-baseline-bg:#E4E4FB; --chip-baseline-fg:#3730A3;
+  /* Status chips ("no baseline yet", "code only"): no fill, dashed outline, muted text */
+  --chip-status-border:#9AA7AD;
+  --chip-status-fg:var(--muted);
+
+  /* Figure colours (unchanged from the project pages) */
+  --data:#0f766e;  --data-soft:#d9f2ee;
+  --model:#4338ca; --model-soft:#e4e4fb;
+  --loss:#b45309;  --loss-soft:#fdecd2;
+  --phys:#1d4ed8;  --phys-soft:#dbeafe;
+  --ok:#15803d;    --ok-soft:#dcfce7;
+  --bad:#b91c1c;   --bad-soft:#fee2e2;
+  --warn:#a16207;  --warn-soft:#fef3c7;
+
+  /* Fonts */
+  --font-display:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body:"Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --font-mono:"JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --fw-display:600;
+  --fw-body:400;
+  --fw-body-strong:600;
+  --fw-mono:400;
+  --fw-mono-strong:500;
+
+  /* Type scale (desktop; phone values below) */
+  --fs-display:42px;
+  --fs-page-title:46px;
+  --fs-h2:28px;
+  --fs-h3:20px;          /* h3 and card titles */
+  --fs-lead:20px;        /* lead and prose */
+  --lh-lead:1.5;
+  --fs-ui:17px;          /* UI body */
+  --lh-ui:1.55;
+  --fs-caption:14px;
+  --fs-eyebrow:12.5px;   /* mono, caps */
+  --ls-eyebrow:0.08em;
+  --fs-metric:14px;      /* mono */
+  --fs-chip:12px;        /* mono */
+
+  /* Spacing */
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:24px;
+  --space-6:32px;
+  --space-7:48px;
+  --space-8:64px;
+
+  /* Radii */
+  --radius-control:6px;
+  --radius-figure:6px;
+  --radius-card:8px;
+  --radius-chip:999px;
+
+  /* Layout */
+  --content-width:1120px;
+  --prose-width:740px;
+  --gutter:32px;
+  --touch-min:0px;       /* no minimum on desktop */
+
+  color-scheme:light;
+}
+
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --ground:#0D141B;
+  --surface:#101A23;
+  --soft:#16222D;
+  --line:#243342;
+  --ink:#DCE6EE;
+  --muted:#93A4B3;
+  --accent:#5FD6CA;
+  --accent-soft:#12303A;
+  --ember:#F0A35B;
+  --chip-held-bg:#12312E;     --chip-held-fg:#4FD1C0;
+  --chip-partly-bg:#3A2F12;   --chip-partly-fg:#E3B341;
+  --chip-baseline-bg:#24244A; --chip-baseline-fg:#A5A8FF;
+  --chip-status-border:#4A5F73;
+  --data:#4fd1c0;  --data-soft:#12312e;
+  --model:#a5a8ff; --model-soft:#24244a;
+  --loss:#f2b35c;  --loss-soft:#3a2a12;
+  --phys:#8ab4ff;  --phys-soft:#172a4d;
+  --ok:#6ee39a;    --ok-soft:#133222;
+  --bad:#ff8f8f;   --bad-soft:#3d1a1a;
+  --warn:#e3b341;  --warn-soft:#3a2f12;
+  color-scheme:dark;
+} }
+
+:root[data-theme="dark"]{
+  --ground:#0D141B;
+  --surface:#101A23;
+  --soft:#16222D;
+  --line:#243342;
+  --ink:#DCE6EE;
+  --muted:#93A4B3;
+  --accent:#5FD6CA;
+  --accent-soft:#12303A;
+  --ember:#F0A35B;
+  --chip-held-bg:#12312E;     --chip-held-fg:#4FD1C0;
+  --chip-partly-bg:#3A2F12;   --chip-partly-fg:#E3B341;
+  --chip-baseline-bg:#24244A; --chip-baseline-fg:#A5A8FF;
+  --chip-status-border:#4A5F73;
+  --data:#4fd1c0;  --data-soft:#12312e;
+  --model:#a5a8ff; --model-soft:#24244a;
+  --loss:#f2b35c;  --loss-soft:#3a2a12;
+  --phys:#8ab4ff;  --phys-soft:#172a4d;
+  --ok:#6ee39a;    --ok-soft:#133222;
+  --bad:#ff8f8f;   --bad-soft:#3d1a1a;
+  --warn:#e3b341;  --warn-soft:#3a2f12;
+  color-scheme:dark;
+}
+
+/* Phone */
+@media (max-width:760px){ :root{
+  --fs-display:29px;
+  --fs-page-title:32px;
+  --fs-h2:23px;
+  --fs-h3:17px;
+  --fs-lead:18px;
+  --fs-ui:16px;
+  --gutter:18px;
+  --touch-min:44px;
+} }
+
+/* Colours and fonts come from the shared tokens (_design/tokens.css, copied in before this block).
+   The names below are the ones this page and the simulation already read (SIM_JS reads --tide, --ground, --ember, --solid). */
+:root{--slate:var(--muted);--rule:var(--line);--tide:var(--accent);--solid:var(--ink);--serif:var(--font-display);--sans:var(--font-body)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.6;padding-inline:20px;padding-block:0 72px;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--rule);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--tide)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--tide);outline-offset:3px;border-radius:2px}
+.frame{max-width:58rem;margin:0 auto}
+.col{max-width:36rem}
+/* the one bold element: the live solver */
+.flow{margin:6px 0 10px;position:relative}
+.flow canvas{display:block;width:100%;height:auto;aspect-ratio:3/1;border-radius:4px;background:var(--ground)}
+.flowbar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;font-size:14px;color:var(--slate)}
+.flowbar p{margin:0;max-width:44rem}
+.flowbar .ctl{display:flex;gap:8px}
+.flowbar button{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:4px;padding:3px 10px;cursor:pointer}
+.flowbar button:hover{border-color:var(--tide)}
+.readout{font-variant-numeric:tabular-nums}
+/* the home page: one column at the site's content width, aligned with the top bar */
+body{padding-inline:0}
+.home{width:min(var(--content-width),calc(100vw - 2 * var(--gutter)));margin-inline:auto}
+.home main{display:block}
+.home h1{font-family:var(--font-display);font-weight:var(--fw-display);font-size:var(--fs-display);line-height:1.15;letter-spacing:-.012em;margin:var(--space-7) 0 var(--space-4);max-width:32ch;text-wrap:balance}
+.home .lead{font-size:var(--fs-lead);line-height:var(--lh-lead);margin:0 0 var(--space-4);max-width:var(--prose-width)}
+.home .background,.home .now{font-size:var(--fs-ui);line-height:var(--lh-ui);margin:0 0 var(--space-2);max-width:var(--prose-width);color:var(--muted)}
+.home .now{margin-top:var(--space-5)}
+.home .background a{color:var(--accent);text-decoration:none;white-space:nowrap}
+.home .background a:hover{text-decoration:underline}
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);margin:var(--space-7) 0 0}
+.method{border:1px solid var(--line);border-radius:var(--radius-card);background:var(--surface);padding:var(--space-4)}
+.method b{display:block;font-family:var(--font-mono);font-weight:var(--fw-mono-strong);font-size:var(--fs-eyebrow);letter-spacing:var(--ls-eyebrow);color:var(--accent);margin-bottom:6px}
+.method.verdict b{color:var(--ember)}
+.method span{font-size:var(--fs-ui);line-height:1.45}
+.home section{margin-top:var(--space-8)}
+.home h2.section-eyebrow,.section-eyebrow{font-family:var(--font-mono);font-weight:400;line-height:1.4;font-size:var(--fs-eyebrow);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--muted);margin:0 0 var(--space-3)}
+.home h2{font-family:var(--font-display);font-weight:var(--fw-display);font-size:var(--fs-h2);line-height:1.2;margin:0 0 var(--space-2);letter-spacing:-.005em}
+.track-desc{color:var(--muted);font-size:var(--fs-ui);margin:0 0 var(--space-4);max-width:var(--prose-width)}
+.home .legend{margin-top:var(--space-6)}
+.track{margin-top:var(--space-7)}
+.track + .track{margin-top:var(--space-7)}
+.all-link{display:none;margin-top:var(--space-3);font-size:var(--fs-ui)}
+.all-link a{color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;min-height:var(--touch-min)}
+.cards-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){
+  .methods{grid-template-columns:minmax(0,1fr);gap:var(--space-2)}
+  .card.hide-phone{display:none}
+  .all-link{display:block}
+  .cards-2{grid-template-columns:minmax(0,1fr)}
+  .home h1{margin-top:var(--space-6)}
+}
+.about h1{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.15;margin:28px 0 18px;letter-spacing:-.01em}
+.about h2{font-size:20px;margin:40px 0 10px}
+.about ul{padding-left:1.1em;margin:0 0 14px}
+.about li{margin:4px 0}
+
+/* cards, chips and the legend (shared by the home page and the projects index) */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5)}
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.cards{grid-template-columns:minmax(0,1fr);gap:var(--space-4)}}
+.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);overflow:hidden}
+.card:hover{border-color:var(--muted)}
+.card:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.thumb{aspect-ratio:16/9;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb img{display:block;width:100%;height:100%;object-fit:contain;padding:6px}
+.card-body{display:flex;flex-direction:column;gap:6px;padding:var(--space-3) var(--space-4) var(--space-4)}
+.card-body p{margin:0}
+.card-title{font-family:var(--font-display);font-weight:var(--fw-display);font-size:var(--fs-h3);line-height:1.25;margin:0;letter-spacing:-.005em;text-wrap:balance}
+.card-title a{color:var(--ink);text-decoration:none}
+.card-title a::after{content:"";position:absolute;inset:0}
+.card-title a:focus-visible{outline:none}
+.metric{font-family:var(--font-mono);font-size:var(--fs-metric);line-height:1.4;color:var(--accent)}
+.note{font-size:15.5px;line-height:1.45;color:var(--muted)}
+.card-date,.eyebrow{font-family:var(--font-mono);font-size:var(--fs-eyebrow);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--muted)}
+.chip{display:inline-block;font-family:var(--font-mono);font-size:var(--fs-chip);line-height:1.3;padding:3px 9px;border-radius:var(--radius-chip);border:1px solid transparent}
+.chip-held{background:var(--chip-held-bg);color:var(--chip-held-fg)}
+.chip-partly{background:var(--chip-partly-bg);color:var(--chip-partly-fg)}
+.chip-baseline{background:var(--chip-baseline-bg);color:var(--chip-baseline-fg)}
+.chip-status{background:transparent;color:var(--chip-status-fg);border:1px dashed var(--chip-status-border)}
+.legend{font-family:var(--font-mono);font-size:12.5px;line-height:1.6;color:var(--muted);margin:0}
+.card-post .thumb{aspect-ratio:16/10}
+
+/* shared chrome: top bar and footer. Both are sized from the viewport, not from the page
+   around them, so they sit in the same 1120 px column on every page family. */
+header.chrome-bar,footer.chrome-foot{--cb-w:min(var(--content-width),calc(100vw - 2 * var(--gutter)));box-sizing:border-box;width:var(--cb-w);max-width:none;margin-inline:calc((100% - var(--cb-w)) / 2);font-family:var(--font-body);font-weight:400;font-style:normal;letter-spacing:normal;text-align:left;text-transform:none}
+header.chrome-bar *,footer.chrome-foot *{box-sizing:border-box}
+header.chrome-bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-block:0;padding:20px 0 12px;border-bottom:1px solid var(--line);background:transparent;font-size:15.5px;line-height:1.3}
+header.chrome-bar a{text-decoration:none}
+.cb-brand{display:flex;align-items:center;gap:9px;margin:0 auto 0 0;padding:0;color:var(--ink);font-family:var(--font-display);font-weight:var(--fw-display);font-size:19px;line-height:1.25;letter-spacing:-.005em}
+.cb-brand:hover{color:var(--ink)}
+.cb-brand span{display:block}
+.cb-mark{display:block;flex:none;width:32px;height:20px;color:var(--ink)}
+.cb-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin:0;padding:0}
+.cb-nav a{display:block;padding:6px 0;color:var(--muted);font-family:var(--font-body);font-size:15.5px;font-weight:400;line-height:1.3}
+.cb-nav a:hover{color:var(--ink)}
+.cb-nav a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:7px}
+.cb-tools{display:flex;align-items:center;gap:6px;margin:0;padding:0}
+.cb-tool{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;min-width:var(--touch-min);min-height:var(--touch-min);margin:0;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;font:inherit;line-height:1;vertical-align:middle}
+.cb-tool:hover{color:var(--ink);background:var(--soft);border-color:var(--muted)}
+.cb-tool svg{display:block;width:18px;height:18px;vertical-align:middle}
+header.chrome-bar a:focus-visible,.cb-tool:focus-visible,footer.chrome-foot a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer.chrome-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:64px;margin-bottom:0;padding:20px 0 32px;border:0;border-top:1px solid var(--line);background:transparent;font-size:var(--fs-caption);line-height:1.5;color:var(--muted)}
+footer.chrome-foot span{display:block}
+footer.chrome-foot a{color:var(--muted);text-decoration:none}
+footer.chrome-foot a:hover{color:var(--ink);text-decoration:underline}
+/* short pages: the page fills at least the window and the footer sits at its bottom; on long
+   pages it follows the content. The footer is the last element of <body>, so "sticky, top 100vh"
+   can only move it down into empty space below the content, never over it, and nothing else
+   changes its layout (no flex or grid on <body>). */
+body{min-height:100vh;min-height:100dvh;box-sizing:border-box}
+footer.chrome-foot{position:sticky;top:100vh}
+@media (max-width:760px){
+  header.chrome-bar{gap:4px 8px;padding:12px 0 6px}
+  .cb-brand{order:1}
+  .cb-tools{order:2;gap:4px}
+  .cb-nav{order:3;width:100%;gap:0 18px}
+  .cb-nav a{display:flex;align-items:center;min-height:var(--touch-min);padding:0}
+  footer.chrome-foot a{display:inline-flex;align-items:center;min-height:var(--touch-min)}
+}
+@media print{header.chrome-bar,footer.chrome-foot{display:none}}
+
+/* the projects index */
+[hidden]{display:none!important}
+.projects-head{margin:var(--space-7) 0 var(--space-5)}
+.projects-head .section-eyebrow{margin-bottom:var(--space-2)}
+.projects-head h1{margin:0 0 var(--space-3)}
+.projects-head .lead{margin:0}
+.filters{display:none;border:1px solid var(--line);border-radius:var(--radius-card);background:var(--surface);padding:var(--space-4);margin-bottom:var(--space-3)}
+.js .filters{display:block}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 var(--space-2)}
+.frow:last-child{margin-bottom:0}
+.flabel{font-family:var(--font-mono);font-size:var(--fs-eyebrow);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--muted);min-width:5.5em}
+.fchip{font:inherit;font-family:var(--font-mono);font-size:var(--fs-chip);line-height:1.3;padding:5px 11px;border-radius:var(--radius-chip);border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:var(--touch-min)}
+.fchip:hover{border-color:var(--muted)}
+.fchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.fchip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fchip .n{opacity:.75;margin-left:4px}
+.fcount{font-family:var(--font-mono);font-size:var(--fs-chip);color:var(--muted);margin-left:auto}
+.projects-legend{margin:0 0 var(--space-6)}
+.empty{color:var(--muted);font-size:var(--fs-ui);margin:var(--space-5) 0}
+.table-box{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-card);background:var(--surface)}
+table.ptable{border-collapse:collapse;width:100%;min-width:760px;font-size:15px}
+.ptable th,.ptable td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+.ptable thead th{font-family:var(--font-mono);font-size:var(--fs-eyebrow);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--muted);font-weight:400}
+.ptable tbody tr:last-child td{border-bottom:0}
+.ptable td a{color:var(--ink);font-weight:var(--fw-body-strong);text-decoration:none}
+.ptable td a:hover{text-decoration:underline}
+.ptable .tnote{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.ptable .tres{font-family:var(--font-mono);font-size:var(--fs-metric);color:var(--accent)}
+.ptable .tdate{white-space:nowrap;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="chrome-bar"><a class="cb-brand" href="index.html"><svg viewBox="0 0 64 40" aria-hidden="true" class="cb-mark"><path d="M4 25 C14 13 34 11 60 19 C40 24 20 27 4 25 Z" fill="currentColor"/><path d="M2 13 C18 4 40 3 62 11" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></svg><span>Vamsi Gudipati</span></a><nav class="cb-nav" aria-label="Site"><a href="projects.html" aria-current="page">Projects</a><a href="blog.html">Writing</a><a href="index.html#guides">Guides</a><a href="about.html">About</a></nav><div class="cb-tools"><a class="cb-tool cb-search" href="blog.html#search" aria-label="Search the writing" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a class="cb-tool" href="blog.xml" aria-label="RSS feed" title="RSS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="18" r="1.8" fill="currentColor"/></svg></a><button type="button" class="cb-tool cb-theme" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></div></header>
+<div class="home">
+<main>
+<header class="projects-head"><p class="section-eyebrow">All projects · 12</p><h1>Projects</h1>
+<p class="lead">Twelve projects in three tracks. Each card gives one result and the verdict its project page reaches, including where a simple baseline won.</p></header>
+<div class="filters" role="group" aria-label="Filter the projects">
+<div class="frow"><span class="flabel">Track</span><button type="button" class="fchip" data-filter-track="" aria-pressed="true">all<span class="n">12</span></button><button type="button" class="fchip" data-filter-track="trust" aria-pressed="false">trust<span class="n">4</span></button><button type="button" class="fchip" data-filter-track="models" aria-pressed="false">models<span class="n">6</span></button><button type="button" class="fchip" data-filter-track="agents" aria-pressed="false">agents<span class="n">2</span></button></div>
+<div class="frow"><span class="flabel">Verdict</span><button type="button" class="fchip" data-filter-verdict="held" aria-pressed="false">held<span class="n">6</span></button><button type="button" class="fchip" data-filter-verdict="partly" aria-pressed="false">partly<span class="n">2</span></button><button type="button" class="fchip" data-filter-verdict="baseline" aria-pressed="false">baseline won<span class="n">2</span></button><button type="button" class="fchip" data-filter-verdict="status" aria-pressed="false">status<span class="n">2</span></button></div>
+<div class="frow"><span class="flabel">View</span><button type="button" class="fchip" data-view="cards" aria-pressed="true">cards</button><button type="button" class="fchip" data-view="table" aria-pressed="false">table</button><span class="fcount" id="fcount" aria-live="polite"></span></div>
+</div>
+<div class="projects-legend"><p class="legend">held: the result stood against its baseline or its tests · partly: one of its claims held · baseline won: a simpler method did better · after the dot: the limit the project page states · outlined: a status, not a verdict</p></div>
+<p class="empty" id="empty" hidden>No project matches these filters.</p>
+<div id="cards-view"><section class="track" id="track-trust" aria-labelledby="h-trust"><h2 id="h-trust">Trust</h2><p class="track-desc">Evaluation and release: where a baseline won, and where a model could not be relied on</p><div class="cards"><article class="card" data-track="trust" data-verdict="baseline"><div class="thumb"><img src="figures/thumbs/cfd-signal-forecasting-rnn-transformer.svg" alt="Test error over the ten-step window, three seeds. All three recurrent networks halve persistence; the dense network barely improves on it. The two linear marks are from Stage 4." loading="lazy" decoding="async"></div><div class="card-body"><h3 class="card-title"><a href="cfd-signal-forecasting-rnn-transformer.html">Forecasting a turbulence signal</a></h3><p class="metric">linear model: 77–258× better than every network</p><p class="chip-row"><span class="chip chip-baseline">baseline won · linear model</span></p><p class="note">A linear model fitted in 42 ms beats every network on the same windows.</p><p class="card-date">October 2026</p></div></article><article class="card" data-track="trust" data-verdict="baseline"><div class="thumb"><img src="figures/thumbs/latent-dynamics-ae-vae-koopman.jpg" alt="The dense autoencoder learning a validation snapshot. After 600 epochs its reconstruction keeps the large structures of the wake and smooths the small ones; its validation error drops below POD&#x27;s within the first few epochs and settles at about 0.46." loading="lazy" decoding="async"></div><div class="card-body"><h3 class="card-title"><a href="latent-dynamics-ae-vae-koopman.html">Compress, structure, evolve</a></h3><p class="metric">DMD beats the Koopman model at every horizon</p><p class="chip-row"><span class="chip chip-baseline">baseline won · DMD</span></p><p class="note">On a split in time neither job goes to the network.</p><p class="card-date">October 2026</p></div></article><article class="card" data-track="trust" data-verdict="partly"><div class="thumb"><img src="figures/thumbs/diffusion-channel-flow-fields.jpg" alt="Real, generated, baseline. The real fields have a high-speed core with streaks and thin low-speed layers at the walls. The diffusion samples have the layers and streak-like structure of the right size, but no core: their velocity is uniform across the channel. The Gaussian baseline has the profiles and no structure. Each column is one draw." loading="lazy" decoding="async"></div><div class="card-body"><h3 class="card-title"><a href="diffusion-channel-flow-fields.html">Texture without a mean</a></h3><p class="metric">0.44 vs 1.33 log-spectral distance</p><p class="chip-row"><span class="chip chip-partly">partly · texture yes, mean no</span></p><p class="note">A diffusion model learns the near-wall texture of channel flow, not its mean profile.</p><p class="card-date">October 2026</p></div></article><article class="card" data-track="trust" data-verdict="held"><div class="thumb"><img src="figures/thumbs/wall-shear-to-near-wall-velocity.png" alt="The base run after 131 epochs. At y+ = 5 the prediction follows the simulation almost point for point; at y+ = 10 it keeps the peaks and troughs and loses some amplitude. The validation loss stops improving after about 40 epochs while the training loss keeps falling." loading="lazy" decoding="async"></div><div class="card-body"><h3 class="card-title"><a href="wall-shear-to-near-wall-velocity.html">Reading the flow off the wall</a></h3><p class="metric">2–3× the wall law, not 1,000×</p><p class="chip-row"><span class="chip chip-held">held · up to y+ 15–30</span></p><p class="note">Near-wall velocity from wall shear stress.</p><p class="card-date">October 2026</p></div></article></div></section><section class="track" id="track-models" aria-labelledby="h-models"><h2 id="h-models">Models</h2><p class="track-desc">Physics AI: surrogates, reduced-order models, physics-informed networks and controllers</p><div class="cards"><article class="card" data-track="models" data-verdict="held"><div class="thumb"><img src="figures/thumbs/airfoil-cfd-surrogate-drl.png" alt="A flight through the training gust. Lift against its target over the 6-second episode, uncontrolled and with the Stage 4 SAC controller. Without control the lift rises to 1.21; the controller holds it near 0.87 to 0.90 through the gust and is back on target at 3.7 s. The spike to 0.96 at the onset is the wrong-direction first move discussed below." loading="lazy" decoding="async"></div><div class="card-body"><h3 class="card-title"><a href="airfoil-cfd-surrogate-drl.html">A flap controller trained inside a CFD-built surrogate</a></h3><p class="metric">35 days (estimate) → 3 minutes to train</p><p class="chip-row"><span class="chip chip-held">held · solver check open</span></p><p class="note">Deep reinforcement learning on aerodynamics learned from 489 RANS simulations.</p><p class="card-date">October 2026</p></div></article><article class="card" data-track="models" data-verdict="held"><div class="thumb"><img src="figures/thumbs/airfoil-rom-betavae-design.jpg" alt="Latent traversal. Change of the decoded pressure field when one coordinate moves from −2σ to +2σ with the others at their mean; black: outline of the decoded mean shape. The α coordinates move the suction peak, the thickness coordinates make a symmetric change above and below the body." loading="lazy" decoding="async"></div><div class="card-body"><h3 class="card-title"><a href="airfoil-rom-betavae-design.html">Eight numbers per flow field</a></h3><p class="metric">40,960 → 8 values per field</p><p class="chip-row"><span class="chip chip-held">held · weak at the data edge</span></p><p class="note">POD and a β-VAE; the chain screens 3,600 candidate airfoils.</p><p class="card-date">October 2026</p></div></article><article class="card" data-track="models" data-verdict="held"><div class="thumb"><img src="figures/thumbs/rom-ladle-digital-twin.png" alt="The full model and the rank-15 intrusive model stepping side by side on one test position, with the error field and the relative error so far. After 300 steps the reduced model is 1.38 % from the full one; at the first step it was 17.6 %, because the transient&#x27;s earliest shape is the hardest for a basis built from later snapshots." loading="lazy" decoding="async"></div><div class="card-body"><h3 class="card-title"><a href="rom-ladle-digital-twin.html">From modes to a twin</a></h3><p class="metric">15 modes, ×74 the solver</p><p class="chip-row"><span class="chip chip-held">held · analytic data</span></p><p class="note">A hybrid digital twin of a steel ladle.</p><p class="card-date">October 2026</p></div></article><article class="card" data-track="models" data-verdict="partly"><div class="thumb"><img src="figures/thumbs/unet-turbulent-fields.jpg" alt="The main training after 25 epochs. A fixed validation plane as coarse input, U-Net prediction and fine target, with the training and validation loss per epoch; the dashed line is the interpolation reference." loading="lazy" decoding="async"></div><div class="card-body"><h3 class="card-title"><a href="unet-turbulent-fields.html">One U-Net, two questions</a></h3><p class="metric">0.365 × bicubic error, all 868 test planes</p><p class="chip-row"><span class="chip chip-partly">partly · space yes, time no</span></p><p class="note">Sharpens fields in space; no better than the mean when stepping them in time.</p><p class="card-date">October 2026</p></div></article><article class="card" data-track="models" data-verdict="held"><div class="thumb"><img src="figures/thumbs/physics-informed-pinn-deeponet.png" alt="The rod after training. Exact field, prediction, absolute error and the three loss terms over 2,525 iterations (2,500 Adam, then 25 L-BFGS)." loading="lazy" decoding="async"></div><div class="card-body"><h3 class="card-title"><a href="physics-informed-pinn-deeponet.html">Physics in the loss: PINNs and a DeepONet</a></h3><p class="metric">forward, inverse and operator</p><p class="chip-row"><span class="chip chip-held">held · known-answer cases</span></p><p class="note">By hand and in DeepXDE, plus a DeepONet for a family of Darcy problems.</p><p class="card-date">October 2026</p></div></article><article class="card" data-track="models" data-verdict="status"><div class="thumb"><img src="figures/thumbs/swiftcfd.png" alt="SwiftCFD: predicted against CFD ground truth on the test set, for Ux, Uy and pressure (the repository&#x27;s scatter plot)" loading="lazy" decoding="async"></div><div class="card-body"><h3 class="card-title"><a href="swiftcfd.html">SwiftCFD: a CFD surrogate you can try</a></h3><p class="metric">≈ 50 ms per field · live demo</p><p class="chip-row"><span class="chip chip-status">no baseline yet</span></p><p class="note">Velocity fits closely, pressure less so.</p><p class="card-date">December 2026</p></div></article></div></section><section class="track" id="track-agents" aria-labelledby="h-agents"><h2 id="h-agents">Agents</h2><p class="track-desc">AI engineering: harnesses, multi-agent retrieval, and agents that do engineering work</p><div class="cards"><article class="card" data-track="agents" data-verdict="held"><div class="thumb"><img src="figures/thumbs/playwright-pipeline.png" alt="The pipeline diagram from the repository&#x27;s README: AI agent, test generation, execution, reliability runner and reports" loading="lazy" decoding="async"></div><div class="card-body"><h3 class="card-title"><a href="agentic-test-automation-playwright.html">Agentic test automation with Playwright</a></h3><p class="metric">57 tests; 285 of 285 executions passed on Chromium, retries off</p><p class="chip-row"><span class="chip chip-held">held · Chromium only</span></p><p class="note">Written end to end by a coding agent, which explored the running app through Playwright MCP.</p><p class="card-date">December 2026</p></div></article><article class="card" data-track="agents" data-verdict="status"><div class="thumb"><img src="figures/thumbs/legal-pipeline.png" alt="The LangGraph workflow diagram from the repository&#x27;s README, from the user query through the input guard to the writer" loading="lazy" decoding="async"></div><div class="card-body"><h3 class="card-title"><a href="https://github.com/vamsigudipati/Multi-Agent-Legal-RAG" rel="noopener">A multi-agent legal research pipeline</a></h3><p class="metric">fully local LangGraph, a strict JSON schema on the LLM output</p><p class="chip-row"><span class="chip chip-status">code only</span></p><p class="note">Falls back to &quot;NO DATA FOUND&quot; when the database lacks relevant case law.</p></div></article></div></section></div>
+<div id="table-view" hidden><div class="table-box"><table class="ptable"><thead><tr><th scope="col">Project</th><th scope="col">Track</th><th scope="col">Result</th><th scope="col">Verdict</th><th scope="col">Date</th></tr></thead><tbody><tr data-track="trust" data-verdict="baseline"><td><a href="cfd-signal-forecasting-rnn-transformer.html">Forecasting a turbulence signal</a><span class="tnote">A linear model fitted in 42 ms beats every network on the same windows.</span></td><td>Trust</td><td class="tres">linear model: 77–258× better than every network</td><td><span class="chip chip-baseline">baseline won · linear model</span></td><td class="tdate">October 2026</td></tr><tr data-track="trust" data-verdict="baseline"><td><a href="latent-dynamics-ae-vae-koopman.html">Compress, structure, evolve</a><span class="tnote">On a split in time neither job goes to the network.</span></td><td>Trust</td><td class="tres">DMD beats the Koopman model at every horizon</td><td><span class="chip chip-baseline">baseline won · DMD</span></td><td class="tdate">October 2026</td></tr><tr data-track="trust" data-verdict="partly"><td><a href="diffusion-channel-flow-fields.html">Texture without a mean</a><span class="tnote">A diffusion model learns the near-wall texture of channel flow, not its mean profile.</span></td><td>Trust</td><td class="tres">0.44 vs 1.33 log-spectral distance</td><td><span class="chip chip-partly">partly · texture yes, mean no</span></td><td class="tdate">October 2026</td></tr><tr data-track="trust" data-verdict="held"><td><a href="wall-shear-to-near-wall-velocity.html">Reading the flow off the wall</a><span class="tnote">Near-wall velocity from wall shear stress.</span></td><td>Trust</td><td class="tres">2–3× the wall law, not 1,000×</td><td><span class="chip chip-held">held · up to y+ 15–30</span></td><td class="tdate">October 2026</td></tr><tr data-track="models" data-verdict="held"><td><a href="airfoil-cfd-surrogate-drl.html">A flap controller trained inside a CFD-built surrogate</a><span class="tnote">Deep reinforcement learning on aerodynamics learned from 489 RANS simulations.</span></td><td>Models</td><td class="tres">35 days (estimate) → 3 minutes to train</td><td><span class="chip chip-held">held · solver check open</span></td><td class="tdate">October 2026</td></tr><tr data-track="models" data-verdict="held"><td><a href="airfoil-rom-betavae-design.html">Eight numbers per flow field</a><span class="tnote">POD and a β-VAE; the chain screens 3,600 candidate airfoils.</span></td><td>Models</td><td class="tres">40,960 → 8 values per field</td><td><span class="chip chip-held">held · weak at the data edge</span></td><td class="tdate">October 2026</td></tr><tr data-track="models" data-verdict="held"><td><a href="rom-ladle-digital-twin.html">From modes to a twin</a><span class="tnote">A hybrid digital twin of a steel ladle.</span></td><td>Models</td><td class="tres">15 modes, ×74 the solver</td><td><span class="chip chip-held">held · analytic data</span></td><td class="tdate">October 2026</td></tr><tr data-track="models" data-verdict="partly"><td><a href="unet-turbulent-fields.html">One U-Net, two questions</a><span class="tnote">Sharpens fields in space; no better than the mean when stepping them in time.</span></td><td>Models</td><td class="tres">0.365 × bicubic error, all 868 test planes</td><td><span class="chip chip-partly">partly · space yes, time no</span></td><td class="tdate">October 2026</td></tr><tr data-track="models" data-verdict="held"><td><a href="physics-informed-pinn-deeponet.html">Physics in the loss: PINNs and a DeepONet</a><span class="tnote">By hand and in DeepXDE, plus a DeepONet for a family of Darcy problems.</span></td><td>Models</td><td class="tres">forward, inverse and operator</td><td><span class="chip chip-held">held · known-answer cases</span></td><td class="tdate">October 2026</td></tr><tr data-track="models" data-verdict="status"><td><a href="swiftcfd.html">SwiftCFD: a CFD surrogate you can try</a><span class="tnote">Velocity fits closely, pressure less so.</span></td><td>Models</td><td class="tres">≈ 50 ms per field · live demo</td><td><span class="chip chip-status">no baseline yet</span></td><td class="tdate">December 2026</td></tr><tr data-track="agents" data-verdict="held"><td><a href="agentic-test-automation-playwright.html">Agentic test automation with Playwright</a><span class="tnote">Written end to end by a coding agent, which explored the running app through Playwright MCP.</span></td><td>Agents</td><td class="tres">57 tests; 285 of 285 executions passed on Chromium, retries off</td><td><span class="chip chip-held">held · Chromium only</span></td><td class="tdate">December 2026</td></tr><tr data-track="agents" data-verdict="status"><td><a href="https://github.com/vamsigudipati/Multi-Agent-Legal-RAG" rel="noopener">A multi-agent legal research pipeline</a><span class="tnote">Falls back to &quot;NO DATA FOUND&quot; when the database lacks relevant case law.</span></td><td>Agents</td><td class="tres">fully local LangGraph, a strict JSON schema on the LLM output</td><td><span class="chip chip-status">code only</span></td><td class="tdate">—</td></tr></tbody></table></div></div>
+</main>
+</div>
+<footer class="chrome-foot"><span>Vamsi Gudipati · AI for Engineering · Apex, North Carolina</span><a href="https://www.linkedin.com/in/vamsigudipati/">LinkedIn</a><a href="https://github.com/vamsigudipati">GitHub</a><a href="blog.xml">RSS</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;root.classList.add('js');
+  var cardsView=document.getElementById('cards-view'),tableView=document.getElementById('table-view');
+  var cards=[].slice.call(cardsView.querySelectorAll('.card')),rows=[].slice.call(tableView.querySelectorAll('tbody tr'));
+  var groups=[].slice.call(cardsView.querySelectorAll('.track'));
+  var tb=[].slice.call(document.querySelectorAll('[data-filter-track]')),vb=[].slice.call(document.querySelectorAll('[data-filter-verdict]'));
+  var views=[].slice.call(document.querySelectorAll('[data-view]')),count=document.getElementById('fcount'),empty=document.getElementById('empty');
+  var VT=['trust','models','agents'],VV=['held','partly','baseline','status'];
+  var q=new URLSearchParams(location.search);
+  var st={t:VT.indexOf(q.get('track'))>=0?q.get('track'):'',v:VV.indexOf(q.get('verdict'))>=0?q.get('verdict'):'',view:q.get('view')==='table'?'table':'cards'};
+  function write(){var p=new URLSearchParams(location.search);['track','verdict','view'].forEach(function(k){p.delete(k)});
+    if(st.t)p.set('track',st.t);if(st.v)p.set('verdict',st.v);if(st.view==='table')p.set('view','table');
+    var s=p.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);}
+  function match(el){return(!st.t||el.getAttribute('data-track')===st.t)&&(!st.v||el.getAttribute('data-verdict')===st.v);}
+  function apply(){var n=0;
+    cards.forEach(function(c){var m=match(c);c.hidden=!m;if(m)n++;});
+    rows.forEach(function(r){r.hidden=!match(r);});
+    groups.forEach(function(g){g.hidden=!g.querySelector('.card:not([hidden])');});
+    tb.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-filter-track')===st.t?'true':'false');});
+    vb.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-filter-verdict')===st.v?'true':'false');});
+    views.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-view')===st.view?'true':'false');});
+    cardsView.hidden=st.view!=='cards';tableView.hidden=st.view!=='table';
+    count.textContent='Showing '+n+' of '+cards.length;empty.hidden=n>0;}
+  tb.forEach(function(b){b.addEventListener('click',function(){st.t=b.getAttribute('data-filter-track');write();apply();});});
+  vb.forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-filter-verdict');st.v=st.v===v?'':v;write();apply();});});
+  views.forEach(function(b){b.addEventListener('click',function(){st.view=b.getAttribute('data-view');write();apply();});});
+  apply();
+})();
+</script>
+<script>(function(){var d=document.documentElement,bs=document.querySelectorAll('.cb-theme');if(!bs.length)return;function cur(){var t=d.getAttribute('data-theme');if(t==='light'||t==='dark')return t;return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function sync(){var c=cur();bs.forEach(function(b){b.setAttribute('aria-pressed',c==='dark'?'true':'false');b.setAttribute('aria-label',c==='dark'?'Switch to light mode':'Switch to dark mode');});}bs.forEach(function(b){b.addEventListener('click',function(){if(typeof window.quartoToggleColorScheme==='function'){window.quartoToggleColorScheme();setTimeout(sync,0);return;}var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);localStorage.setItem('quarto-color-scheme',n==='dark'?'alternate':'default');}catch(e){}sync();});});new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['data-theme']});if(window.matchMedia){var mq=matchMedia('(prefers-color-scheme: dark)');(mq.addEventListener?mq.addEventListener('change',sync):0);}sync();})();</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c584d0e1b55743e0809d344e2d212bac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
